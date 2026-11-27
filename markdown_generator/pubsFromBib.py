@@ -21,6 +21,7 @@ import json
 import os
 import re
 import unicodedata
+from datetime import date
 from time import strptime
 from typing import Optional
 
@@ -189,6 +190,10 @@ def day_number(day: Optional[str]) -> str:
 
 
 def publication_date(fields: dict[str, str]) -> Optional[str]:
+    online_date = clean_bibtex_text(fields.get("onlinedate"))
+    if online_date:
+        return date.fromisoformat(online_date).isoformat()
+
     year = clean_bibtex_text(fields.get("year"))
     match = re.search(r"\d{4}", year)
     if not match:
@@ -475,7 +480,8 @@ def markdown_for_entry(
     if not pub_date:
         return None
 
-    pub_year = pub_date[:4]
+    year = re.search(r"\d{4}", clean_bibtex_text(fields.get("year")))
+    pub_year = year.group(0) if year else pub_date[:4]
     venue = publication_venue(fields)
     url_slug = slug_for_title(title)
     html_filename = f"{pub_date}-{url_slug}"

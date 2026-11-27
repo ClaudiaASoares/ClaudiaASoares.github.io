@@ -11,7 +11,9 @@
   <li>
     <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>.<br>
     {{ post.citation_authors | join: ", " | escape }}.
-    <em>{{ post.venue | remove: "Accepted at the " | remove: "Accepted in the " | escape }}</em>{% assign year = post.date | date: "%Y" %}{% unless post.venue contains year %}, {{ year }}{% endunless %}.
+    {% assign online_year = post.date | date: "%Y" %}
+    {% assign year = post.citation_year | default: online_year %}
+    <em>{{ post.venue | remove: "Accepted at the " | remove: "Accepted in the " | escape }}</em>{% unless post.venue contains year %}, {{ year }}{% endunless %}.
     {% if record.rank %}({{ record.rank | escape }}){% endif %}
     {% if record.status == "accepted" %}<strong>Accepted.</strong>{% endif %}
   </li>

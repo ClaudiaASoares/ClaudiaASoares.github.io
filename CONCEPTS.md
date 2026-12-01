@@ -57,6 +57,7 @@ Publication titles retain their published spelling.
 | Accepted paper | A paper with an acceptance decision whose publication is pending. Include it in the CV with the label Accepted, as requested on 7 November 2026. |
 | A/A* conference paper | A conference paper assigned to a venue ranked A or A* in ICORE2026. A workshop or technical-communications contribution does not inherit the rank of its host conference. |
 | CV publication category | One of A/A* conferences, Journals, Other conferences or Workshops. Each included paper appears in one category, in reverse chronological order within that category. |
+| Research publication category | One of A and A* conferences, Journals or Other venues, in that order. Other venues includes other conferences and workshops. Preprints have a separate section. |
 
 ## Evidence boundaries
 

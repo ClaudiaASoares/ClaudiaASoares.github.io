@@ -48,7 +48,7 @@
           {% if venue_group == group %}
             {% assign online_year = year | append: "" %}
             {% assign citation_year = publication.citation_year | default: online_year | append: "" %}
-            <li><a href="{{ publication.url | relative_url }}">{{ publication.title | escape }}</a>. {% if publication.venue != "Publication" %}{{ publication.venue | escape }}{% unless publication.venue contains citation_year %}, {{ citation_year }}{% endunless %}{% else %}{{ citation_year }}{% endif %}{% if citation_year != online_year %}. First online {{ publication.date | date: "%-d %B %Y" }}{% endif %}.</li>
+            <li><a href="{{ publication.url | relative_url }}">{{ publication.title | escape }}</a>. {% if publication.publication_status == "Accepted paper" %}Accepted at {% endif %}{% if publication.venue != "Publication" %}{{ publication.venue | escape }}{% unless publication.venue contains citation_year %}, {{ citation_year }}{% endunless %}{% else %}{{ citation_year }}{% endif %}{% if citation_year != online_year %}. First online {{ publication.date | date: "%-d %B %Y" }}{% endif %}.</li>
           {% endif %}
         {% endif %}
       {% endfor %}

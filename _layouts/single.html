@@ -23,7 +23,7 @@ layout: default
   <article class="page" itemscope itemtype="http://schema.org/CreativeWork">
     {% if page.title %}<meta itemprop="headline" content="{{ page.title | markdownify | strip_html | strip_newlines | escape_once }}">{% endif %}
     {% if page.excerpt %}<meta itemprop="description" content="{{ page.excerpt | markdownify | strip_html | strip_newlines | escape_once }}">{% endif %}
-    {% if has_page_date %}<meta itemprop="datePublished" content="{{ page.date | date: "%B %d, %Y" }}">{% endif %}
+    {% if has_page_date and page.publication_status != 'Accepted paper' %}<meta itemprop="datePublished" content="{{ page.date | date: "%B %d, %Y" }}">{% endif %}
     {% if page.modified %}<meta itemprop="dateModified" content="{{ page.modified | date: "%B %d, %Y" }}">{% endif %}
 
     <div class="page__inner-wrap">
@@ -41,7 +41,8 @@ layout: default
           <p> {{ page.type }}, <i>{{ page.venue }}</i>{% if has_page_date %}, {{ page_year }}{% endif %} </p>
         {% elsif page.venue and has_page_date %}
           {% if page.publication_status == 'Accepted paper' %}
-            <p>Accepted at <i>{{ page.venue }}</i>, {{ page.date | default: "1900-01-01" | date: "%Y" }} </p>
+            {% assign citation_year = page.citation_year | default: page_year %}
+            <p>Accepted at <i>{{ page.venue }}</i>{% unless page.venue contains citation_year %}, {{ citation_year }}{% endunless %}</p>
           {% else %}
             {% assign citation_year = page.citation_year | default: page_year %}
             <p>Published in <i>{{ page.venue }}</i>, {{ citation_year }}{% if citation_year != page_year %}. First online {{ page.date | date: "%-d %B %Y" }}{% endif %}</p>

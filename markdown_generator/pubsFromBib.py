@@ -194,6 +194,10 @@ def publication_date(fields: dict[str, str]) -> Optional[str]:
     if online_date:
         return date.fromisoformat(online_date).isoformat()
 
+    accepted_date = clean_bibtex_text(fields.get("accepteddate"))
+    if fields.get("publicationstatus") == "Accepted paper" and accepted_date:
+        return date.fromisoformat(accepted_date).isoformat()
+
     year = clean_bibtex_text(fields.get("year"))
     match = re.search(r"\d{4}", year)
     if not match:

@@ -45,7 +45,8 @@
           <p> {{ post.type }}, <i>{{ post.venue }}</i>{% if has_post_date %}, {{ post_year }}{% endif %} </p>
         {% elsif post.collection == 'publications' %}
           {% if post.publication_status == 'Accepted paper' %}
-            <p>Accepted at <i>{{ post.venue }}</i>, {{ post.date | default: "1900-01-01" | date: "%Y" }} </p>
+            {% assign citation_year = post.citation_year | default: post_year %}
+            <p>Accepted at <i>{{ post.venue }}</i>{% unless post.venue contains citation_year %}, {{ citation_year }}{% endunless %}</p>
           {% else %}
             {% assign citation_year = post.citation_year | default: post_year %}
             <p>Published in <i>{{ post.venue }}</i>, {{ citation_year }}{% if citation_year != post_year %}. First online {{ post.date | date: "%-d %B %Y" }}{% endif %}</p>

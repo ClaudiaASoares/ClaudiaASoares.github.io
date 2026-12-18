@@ -572,6 +572,9 @@ def markdown_for_entry(
     elif paper_url:
         md += f'\n[Access paper here]({paper_url}){{:target="_blank"}}\n'
 
+    if slides_url := clean_bibtex_text(fields.get("slidesurl")):
+        md += f"\n[Presentation slides]({slides_url}).\n"
+
     md += "\n## BibTeX\n\n"
     md += "<pre><code>"
     md += html.escape(bibtex_for_entry(bib_id, entry))

@@ -28,6 +28,8 @@ citation: 'João Norberto, Ricardo Ferreira, Cláudia Soares, "ASTRA: ADMM-Accel
 
 [Download paper here](https://arxiv.org/pdf/2609.33993.pdf){:target="_blank"}
 
+[Presentation slides](https://neurips.cc/media/neurips-2026/Slides/156042.pdf).
+
 ## BibTeX
 
 <pre><code>@inproceedings{Norberto_2026_ASTRA,
@@ -38,6 +40,7 @@ citation: 'João Norberto, Ricardo Ferreira, Cláudia Soares, "ASTRA: ADMM-Accel
     month = &quot;September&quot;,
     note = &quot;Accepted at NeurIPS 2026&quot;,
     preprinturl = &quot;https://arxiv.org/abs/2609.33993&quot;,
+    slidesurl = &quot;https://neurips.cc/media/neurips-2026/Slides/156042.pdf&quot;,
     abstract = &quot;Dynamic topology reconfiguration is central to the reliability and efficiency of large satellite constellations, yet many existing approaches rely on idealized assumptions such as full constellation deployment or uniform orbital spacing. We present Adaptive Satellite Topology via Regret-Aware learning (ASTRA), a theoretically-grounded framework for dynamic satellite topology reconfiguration that builds on an online learning formulation and makes it computationally practical. ASTRA combines an ADMM-based offline solver with efficient online updates for both online gradient descent and online conditional gradient, yielding markedly cheaper constrained updates than generic optimization pipelines. On the theory side, we show that for a relevant class of entry-wise nonzero utility matrices, the objective is strongly convex, which yields logarithmic static regret for online gradient descent, and we further instantiate known dynamic-regret guarantees under inexact ADMM inner loops. Empirically, ASTRA matches or improves topology quality, presenting a good trade-off with computational time on synthetic constellations, and it remains effective on real Starlink data under partial deployment and non-uniform spacing, where idealized structural assumptions break down. These results position ASTRA as an efficient and theoretically grounded approach to topology reconfiguration in realistic Low Earth Orbit networks.&quot;,
     abstractsource = &quot;https://arxiv.org/abs/2609.33993&quot;,
     abstractsourcelabel = &quot;Author preprint abstract&quot;
